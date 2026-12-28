@@ -129,7 +129,12 @@ arc_user_tasks <- function(
 #' \dontrun{
 #' set_arc_token(auth_user())
 #'
-#' arc_create_task("029b61ca770e428d9468a2a55f40b9fb", "ExecuteNotebook", "0 6 ? * 2", title = "Weekly refresh")
+#' arc_create_task(
+#'   "029b61ca770e428d9468a2a55f40b9fb",
+#'   "ExecuteNotebook",
+#'   "0 6 ? * 2",
+#'   title = "Weekly refresh"
+#' )
 #' }
 arc_create_task <- function(
   item,
@@ -478,7 +483,13 @@ arc_task_enable <- function(
 #' set_arc_token(auth_user())
 #'
 #' task <- arc_create_task("029b61ca770e428d9468a2a55f40b9fb", "ExecuteNotebook", "0 6 ? * 2")
-#' arc_task_update(task$taskId, "029b61ca770e428d9468a2a55f40b9fb", "ExecuteNotebook", "0 18 ? * 2", title = "Weekly evening refresh")
+#' arc_task_update(
+#'   task$taskId,
+#'   "029b61ca770e428d9468a2a55f40b9fb",
+#'   "ExecuteNotebook",
+#'   "0 18 ? * 2",
+#'   title = "Weekly evening refresh"
+#' )
 #' }
 arc_task_update <- function(
   task,

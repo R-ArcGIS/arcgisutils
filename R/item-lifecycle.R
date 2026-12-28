@@ -209,7 +209,7 @@ update_item <- function(
       c(thumbnail, large_thumbnail, banner, screenshots)
     )
   )
-  missing_files <- local_files[!file.exists(local_files)]
+  missing_files <- local_files[!file.exists(as.character(local_files))]
 
   if (length(missing_files) > 0L) {
     cli::cli_abort(

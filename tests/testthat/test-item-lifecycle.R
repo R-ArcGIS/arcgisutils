@@ -103,7 +103,7 @@ test_that("update_item() sends files or URLs for images", {
 
   data <- captured$req$body$data
   expect_identical(form_values(captured$req)$thumbnailurl, "https://example.com/thumb.png")
-  expect_null(data$thumbnail)
+  expect_null(data[["thumbnail"]])
   expect_s3_class(data$banner, "form_file")
   expect_identical(sum(names(data) == "screenshot"), 2L)
 })
