@@ -12,7 +12,8 @@ arc_base_req(
   token = NULL,
   path = NULL,
   query = NULL,
-  error_call = rlang::caller_env()
+  error_call = rlang::caller_env(),
+  max_tries = getOption("arcgis.retries", 3)
 )
 ```
 
@@ -44,6 +45,11 @@ arc_base_req(
 
   the caller environment to be used when propagating errors.
 
+- max_tries:
+
+  the maximum number of times to attempt the request. Defaults to the
+  `arcgis.retries` option, or `3`. Use `1` to disable retrying.
+
 ## Value
 
 an `httr2_request` with the `X-Esri-Authorization` header and
@@ -57,5 +63,12 @@ arc_base_req("https://arcgis.com")
 #> GET https://arcgis.com
 #> Body: empty
 #> Options:
-#> * useragent: "arcgisutils v0.6.1"
+#> * useragent: "arcgisutils v0.7.0"
+#> Policies:
+#> * retry_max_tries        : 3
+#> * retry_on_failure       : TRUE
+#> * retry_is_transient     : <function>
+#> * retry_failure_threshold: Inf
+#> * retry_failure_timeout  : 30
+#> * retry_realm            : "arcgis.com"
 ```

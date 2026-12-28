@@ -45,12 +45,6 @@ Other geoprocessing:
 [`gp_job_from_url()`](https://github.com/R-ArcGIS/arcgisutils/reference/gp_job_from_url.md),
 [`gp_params`](https://github.com/R-ArcGIS/arcgisutils/reference/gp_params.md)
 
-Other geoprocessing:
-[`arc_gp_job`](https://github.com/R-ArcGIS/arcgisutils/reference/gp_job.md),
-[`arc_job_status()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_job_status.md),
-[`gp_job_from_url()`](https://github.com/R-ArcGIS/arcgisutils/reference/gp_job_from_url.md),
-[`gp_params`](https://github.com/R-ArcGIS/arcgisutils/reference/gp_params.md)
-
 ## Examples
 
 ``` r
@@ -58,7 +52,7 @@ arc_form_params(
   list(f = "json", outFields = "*", where = "1 = 1")
 )
 #> <arcgisutils::arc_form_params>
-#>  @ params:List of 3
+#>  @ params: List of 3
 #>  .. $ f        : chr "json"
 #>  .. $ outFields: chr "*"
 #>  .. $ where    : chr "1 = 1"

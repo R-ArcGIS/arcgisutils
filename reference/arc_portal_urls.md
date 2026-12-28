@@ -170,7 +170,7 @@ arc_portal_urls()
 #> [1] "title:\"Gallery Templates\" AND owner:esri_en"
 #> 
 #> $helpBase
-#> [1] "https://doc.arcgis.com/en/arcgis-online/"
+#> [1] "https://doc.esri.com/en/arcgis-online/latest/"
 #> 
 #> $helperServices
 #> $helperServices$geocode
@@ -453,12 +453,6 @@ arc_portal_urls()
 #> 
 #> 
 #> 
-#> $homePageFeaturedContent
-#> [1] "title:\"Featured Maps\" AND owner:Esri_cy_US"
-#> 
-#> $homePageFeaturedContentCount
-#> [1] 12
-#> 
 #> $isPortal
 #> [1] FALSE
 #> 
@@ -485,9 +479,6 @@ arc_portal_urls()
 #> 
 #> $rasterFunctionTemplatesGroupQuery
 #> [1] "title:\"Raster Function Templates\" AND owner:esri_en"
-#> 
-#> $rotatorPanels
-#> NULL
 #> 
 #> $staticImagesUrl
 #> [1] "https://static.arcgis.com/images"
@@ -538,6 +529,6 @@ arc_portal_urls()
 #> [1] FALSE
 #> 
 #> $currentVersion
-#> [1] "2026.2"
+#> [1] "2026.3"
 #> 
 ```

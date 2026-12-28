@@ -10,6 +10,8 @@ of the error message are bubbled up.
 ``` r
 detect_errors(response, error_call = rlang::caller_env())
 
+report_errors(response, error_call = rlang::caller_env())
+
 catch_error(response, error_call = rlang::caller_env())
 ```
 
@@ -29,9 +31,8 @@ catch_error(response, error_call = rlang::caller_env())
 
 ## Value
 
-Nothing. Used for it's side effect. If an error code is encountered in
-the response an error is thrown with the error code and the error
-message.
+`detect_errors()` aborts on an error, otherwise returns `response`.
+`report_errors()` warns instead, returning `NULL` invisibly.
 
 ## Examples
 
@@ -46,5 +47,6 @@ response <- list(
 )
 
 detect_errors(response)
+report_errors(response)
 } # }
 ```

@@ -447,6 +447,7 @@ documentation](https://developers.arcgis.com/r-bridge/).
 - [`arc_paginate_req()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_paginate_req.md)
   : Paginate ArcGIS Requests
 - [`detect_errors()`](https://github.com/R-ArcGIS/arcgisutils/reference/detect_errors.md)
+  [`report_errors()`](https://github.com/R-ArcGIS/arcgisutils/reference/detect_errors.md)
   [`catch_error()`](https://github.com/R-ArcGIS/arcgisutils/reference/detect_errors.md)
   : Detect errors in parsed json response
 
@@ -468,6 +469,10 @@ documentation](https://developers.arcgis.com/r-bridge/).
 
 - [`search_items()`](https://github.com/R-ArcGIS/arcgisutils/reference/search_items.md)
   : Search for Portal Items
+- [`search_groups()`](https://github.com/R-ArcGIS/arcgisutils/reference/search_groups.md)
+  [`search_users()`](https://github.com/R-ArcGIS/arcgisutils/reference/search_groups.md)
+  [`search_group_content()`](https://github.com/R-ArcGIS/arcgisutils/reference/search_groups.md)
+  : Search for Groups, Users, and Group Content
 - [`arc_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_item.md)
   : Portal Item Metadata
 - [`arc_user()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_user.md)
@@ -478,6 +483,47 @@ documentation](https://developers.arcgis.com/r-bridge/).
   : List users in a group
 - [`arc_item_data()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_item_data.md)
   : Download an Item's Data
+- [`upload_file()`](https://github.com/R-ArcGIS/arcgisutils/reference/upload_file.md)
+  : Upload a File to a Portal
+- [`upload_large_file()`](https://github.com/R-ArcGIS/arcgisutils/reference/upload_large_file.md)
+  : Upload a Large File to a Portal
+- [`analyze_file()`](https://github.com/R-ArcGIS/arcgisutils/reference/analyze_file.md)
+  : Analyze a File for Publishing
+- [`update_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/update_item.md)
+  : Update a Portal Item
+- [`update_thumbnail()`](https://github.com/R-ArcGIS/arcgisutils/reference/update_thumbnail.md)
+  : Update a Portal Item's Thumbnail
+- [`delete_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/delete_item.md)
+  : Delete a Portal Item
+- [`delete_items()`](https://github.com/R-ArcGIS/arcgisutils/reference/delete_items.md)
+  : Delete Portal Items
+- [`move_items()`](https://github.com/R-ArcGIS/arcgisutils/reference/move_items.md)
+  : Move Portal Items Between Folders
+- [`copy_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/copy_item.md)
+  : Copy a Portal Item
+- [`reassign_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/reassign_item.md)
+  : Reassign a Portal Item
+- [`protect_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/protect_item.md)
+  [`unprotect_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/protect_item.md)
+  : Protect a Portal Item
+- [`share_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/share_item.md)
+  [`unshare_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/share_item.md)
+  : Share a Portal Item
+- [`export_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/export_item.md)
+  : Export a Hosted Layer
+- [`set_content_status()`](https://github.com/R-ArcGIS/arcgisutils/reference/set_content_status.md)
+  : Set an Item's Content Status
+- [`set_item_categories()`](https://github.com/R-ArcGIS/arcgisutils/reference/set_item_categories.md)
+  : Assign Content Categories to Items
+- [`add_relationship()`](https://github.com/R-ArcGIS/arcgisutils/reference/add_relationship.md)
+  [`delete_relationship()`](https://github.com/R-ArcGIS/arcgisutils/reference/add_relationship.md)
+  : Add or Delete Item Relationships
+- [`arc_related_items()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_related_items.md)
+  : Portal Item Relationships
+- [`arc_item_resources()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_item_resources.md)
+  : List a Portal Item's Resources
+- [`arc_add_item_resource()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_add_item_resource.md)
+  : Add a Resource to a Portal Item
 - [`arc_portal_urls()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_portal_urls.md)
   : Organization's URLs
 - [`arc_portal_users()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_portal_users.md)
@@ -491,17 +537,74 @@ documentation](https://developers.arcgis.com/r-bridge/).
   : Portal File Resources
 - [`arc_portal_servers()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_portal_servers.md)
   : List ArcGIS Enterprise Servers
-- [`item_type()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_types.md)
-  [`item_keyword()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_types.md)
+- [`item_keyword()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_types.md)
   [`portal_item_keywords()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_types.md)
   [`portal_item_types()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_types.md)
+  [`item_type()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_types.md)
   : Portal Item Types
+- [`ItemAccess()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`GroupAccess()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`RelationshipDirection()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`SortOrder()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`GroupRole()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`ContentStatus()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`ExportFormat()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`MetadataFormat()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`ItemSortField()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`RelationshipType()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  [`TaskType()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_enums.md)
+  : Portal enumerations
 - [`arc_group_content()`](https://github.com/R-ArcGIS/arcgisutils/reference/content.md)
   [`arc_user_content()`](https://github.com/R-ArcGIS/arcgisutils/reference/content.md)
   : Portal Content Items
 
+## Folders
+
+- [`arc_folder()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_folder.md)
+  : List the Items in a Portal Folder
+- [`arc_create_folder()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_create_folder.md)
+  : Create a Portal Folder
+- [`arc_rename_folder()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_rename_folder.md)
+  : Rename a Portal Folder
+- [`arc_delete_folder()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_delete_folder.md)
+  : Delete a Portal Folder
+
+## Scheduled Tasks
+
+- [`arc_user_tasks()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_user_tasks.md)
+  : List Scheduled Tasks
+- [`arc_task()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task.md)
+  : Get Scheduled Task
+- [`arc_create_task()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_create_task.md)
+  : Create Scheduled Task
+- [`arc_task_update()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_update.md)
+  : Update a Scheduled Task
+- [`arc_task_enable()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_enable.md)
+  : Enable a Scheduled Task
+- [`arc_task_disable()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_disable.md)
+  : Disable a Scheduled Task
+- [`arc_task_delete()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_delete.md)
+  : Delete a Scheduled Task
+- [`arc_task_history()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_history.md)
+  : List the Runs of a Scheduled Task
+
+## Data Pipelines
+
+- [`arc_pipeline_list()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_list.md)
+  : List Data Pipeline Runs
+- [`arc_pipeline_submit()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_submit.md)
+  : Run a Data Pipeline
+- [`arc_pipeline_run()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_run.md)
+  : Get a Data Pipeline Run
+- [`arc_pipeline_cancel()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_cancel.md)
+  : Cancel a Data Pipeline Run
+- [`arc_pipeline_results()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_results.md)
+  : Get the Results of a Data Pipeline Run
+
 ## Geometry
 
+- [`as_bbox()`](https://github.com/R-ArcGIS/arcgisutils/reference/as_bbox.md)
+  : Coerce to a bounding box
 - [`determine_dims()`](https://github.com/R-ArcGIS/arcgisutils/reference/determine_dims.md)
   [`has_m()`](https://github.com/R-ArcGIS/arcgisutils/reference/determine_dims.md)
   [`has_z()`](https://github.com/R-ArcGIS/arcgisutils/reference/determine_dims.md)
@@ -581,6 +684,8 @@ documentation](https://developers.arcgis.com/r-bridge/).
   : General utility functions
 - [`rbind_results()`](https://github.com/R-ArcGIS/arcgisutils/reference/rbind_results.md)
   : Combine multiple data.frames
+- [`opts`](https://github.com/R-ArcGIS/arcgisutils/reference/opts.md) :
+  Configuration Options
 - [`arc_url_parse()`](https://github.com/R-ArcGIS/arcgisutils/reference/url.md)
   [`arc_url_type()`](https://github.com/R-ArcGIS/arcgisutils/reference/url.md)
   [`is_url()`](https://github.com/R-ArcGIS/arcgisutils/reference/url.md)

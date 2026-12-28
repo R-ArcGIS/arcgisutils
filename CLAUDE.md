@@ -11,6 +11,77 @@ consumed by downstream packages (`arcgislayers`, `arcgisgeocode`,
 The package uses Rust (via `extendr`) for performance-critical geometry
 serialization. The Rust source lives in `src/`. \## Coding Standards
 
+### Use the s7x skill
+
+**Always read and follow the s7x skill before writing code:**
+<https://github.com/JosiahParry/s7x/blob/main/inst/skills/SKILL.md>.
+Build classes, enums, and JSON params with s7x and the existing GP param
+types. Never write custom serializers or JSON helpers.
+
+Closed value sets are s7x enums, not
+[`rlang::arg_match()`](https://rlang.r-lib.org/reference/arg_match.html).
+Use the enum directly, as in `Enum(x)@value`, with no wrapper function.
+
+### No helpers
+
+- Don’t write internal helper functions. Inline the logic in the
+  exported function.
+- Never create a helper with fewer than three callers. Inline it.
+- Don’t wrap a request in a thin helper. Each function builds its own
+  [`arc_base_req()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_base_req.md)
+  call.
+- Don’t put endpoint-specific parsing in a shared helper. Parse inline
+  per endpoint, as
+  [`search_items()`](https://github.com/R-ArcGIS/arcgisutils/reference/search_items.md)
+  does.
+- Before writing anything, check whether arcgisutils already has it,
+  such as
+  [`rbind_results()`](https://github.com/R-ArcGIS/arcgisutils/reference/rbind_results.md),
+  [`data_frame()`](https://github.com/R-ArcGIS/arcgisutils/reference/utilities.md)
+  or `infer_item_type()`.
+- An asynchronous job (submit, poll, results) uses the `arc_gp_job`
+  structure. Never write a second polling loop.
+
+### Function names
+
+- Every new exported function starts with `arc_`, as in
+  [`arc_create_folder()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_create_folder.md).
+
+### Function signatures
+
+- A function that requires a signed-in user takes no `host` argument. It
+  uses `token[["arcgis_host"]]`.
+- Every function takes `error_call = rlang::caller_env()` and passes it
+  to every `check_*()`,
+  [`cli::cli_abort()`](https://cli.r-lib.org/reference/cli_abort.html),
+  [`arc_base_req()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_base_req.md)
+  and
+  [`detect_errors()`](https://github.com/R-ArcGIS/arcgisutils/reference/detect_errors.md).
+- Never use [`invisible()`](https://rdrr.io/r/base/invisible.html).
+  Return the parsed response, not `TRUE` or an ID.
+
+### Style
+
+- Never write a one-line `if`. Always use braces, including
+  `x = if (cond) { ... }` inside a list.
+- No code comments.
+
+### Documentation voice
+
+- Write docs in active voice, with a named subject doing the action. No
+  middle voice such as “carries” or “receives”, and no subjectless
+  “Deletes …”.
+- Never edit docs the maintainer wrote.
+
+### Process
+
+- A question is not an instruction. Answer it and stop.
+- Never change core classes such as `arc_gp_job` without explicit
+  approval of the exact change.
+- Verify API parameter and response names against the Esri docs. Don’t
+  guess and add a fallback such as `x %||% y`.
+- Implement only what was asked. No extra functions.
+
 ### The em dash rule
 
 **`–` (space–en/em dash–space) is banned in all code, strings, and
@@ -18,8 +89,11 @@ documentation.**
 
 ### Parameter documentation
 
-**Never duplicate parameter docs.** Always use `@inheritParams` pointing
-to a function that already documents those parameters:
+**Never duplicate parameter docs.** Before writing any `@param`, grep
+`R/` for `@param <name>`. If it exists anywhere, use `@inheritParams`
+from that function. Write a new `@param` only when nothing documents it,
+or when the inherited text would be wrong for that function. Never
+reword an existing param:
 
 ``` r
 
@@ -72,6 +146,33 @@ Follow the existing format (version headers, plain bullet points).
 Use `usethis::use_version()` to increment the version. Do not edit
 `DESCRIPTION` manually.
 
+### Bumping a Rust dependency
+
+The package builds offline from `src/rust/vendor.tar.xz`, so editing
+`src/rust/Cargo.toml` is not enough. Run all four steps or the build
+fails with `failed to select a version for the requirement`, which never
+mentions the vendor:
+
+``` r
+
+# 1. edit src/rust/Cargo.toml, then from src/rust/: cargo update
+rextendr::vendor_crates()   # 2. regenerate src/rust/vendor.tar.xz
+devtools::load_all()        # 3. rebuild src/arcgisutils.so
+devtools::test()            # 4. confirm
+```
+
+`src/vendor/` is gitignored scratch unpacked from the tarball; the
+tarball is the committed source of truth.
+
+### R types across the extendr boundary
+
+`extendr` maps `u32`, `u64`, `usize` and `i64` to `REALSXP` (double)
+because they can exceed `i32::MAX`; only `i32` and smaller map to
+`INTSXP`. A Rust struct field typed `u32` therefore reaches R as a
+double and serializes as `4326.0`. The `*_string` conversions go through
+`serde_json` and are unaffected, so a type discrepancy between the list
+and string variants points here.
+
 ## Architecture
 
 ### Request pattern
@@ -112,6 +213,15 @@ Tokens are stored in a package-level environment via
 [`arc_token()`](https://github.com/R-ArcGIS/arcgisutils/reference/token.md).
 The default token name is `"ARCGIS_TOKEN"`. Multiple named tokens are
 supported.
+
+The token carries both the host and the username.
+[`obj_check_token()`](https://github.com/R-ArcGIS/arcgisutils/reference/token.md)
+guarantees `token[["arcgis_host"]]` and
+[`check_token_has_user()`](https://github.com/R-ArcGIS/arcgisutils/reference/token.md)
+guarantees `token[["username"]]`. Never add a `host` or `user` argument
+to a function that already requires an authenticated user. Read them off
+the token instead, or the function will use the `ARCGIS_HOST` env var
+and silently disagree with the token it is authenticating with.
 
 ### EsriJSON serialization
 

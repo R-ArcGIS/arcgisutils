@@ -11,7 +11,7 @@ as_layer(
   x,
   name,
   title,
-  layer_definition = as_layer_definition(x, name, "object_id", infer_esri_type(x)),
+  layer_definition = as_layer_definition(x, name, "object_id", as_fields(x)),
   id = NULL,
   layer_url = NULL,
   legend_url = NULL,
@@ -23,7 +23,7 @@ as_layer_definition(
   x,
   name,
   object_id_field,
-  fields = infer_esri_type(x),
+  fields = as_fields(x),
   display_field = NULL,
   drawing_info = NULL,
   has_attachments = FALSE,
@@ -113,7 +113,7 @@ as_feature_collection(
 
   a data.frame describing the fields in `x`. These values are inferred
   by default via
-  [`infer_esri_type()`](https://github.com/R-ArcGIS/arcgisutils/reference/field_mapping.md).
+  [`as_fields()`](https://github.com/R-ArcGIS/arcgisutils/reference/field_mapping.md).
 
 - display_field:
 
@@ -123,8 +123,10 @@ as_feature_collection(
 
 - drawing_info:
 
-  default `NULL`. See REST documentation in details for more. There are
-  no helpers or validators for `drawingInfo` objects.
+  default `NULL`, which derives a simple renderer from the geometry
+  type. A layer published without one draws nothing. See REST
+  documentation in details for more. There are no helpers or validators
+  for `drawingInfo` objects.
 
 - has_attachments:
 

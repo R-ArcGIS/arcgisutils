@@ -6,10 +6,20 @@ owned by them.
 ## Usage
 
 ``` r
-arc_group_content(group, host = arc_host(), token = arc_token())
+arc_group_content(
+  group,
+  page_size = 50,
+  max_pages = Inf,
+  .progress = TRUE,
+  host = arc_host(),
+  token = arc_token()
+)
 
 arc_user_content(
   user = arc_user_self(token = token),
+  page_size = 50,
+  max_pages = Inf,
+  .progress = TRUE,
   host = arc_host(),
   token = arc_token()
 )
@@ -22,6 +32,19 @@ arc_user_content(
   a scalar character of the group ID or a `PortalGroup` object created
   using
   [`arc_group()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_group.md)
+
+- page_size:
+
+  a scalar integer between 1 and 100 indicating the number of responses
+  per page.
+
+- max_pages:
+
+  the maximum number of pages to fetch. By default fetches all pages.
+
+- .progress:
+
+  default `TRUE`. Whether to display a progress bar for requests.
 
 - host:
 

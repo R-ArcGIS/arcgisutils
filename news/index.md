@@ -1,11 +1,292 @@
 # Changelog
 
-## arcgisutils 0.6.1 (development)
+## arcgisutils 0.7.0
+
+- [`arc_user_tasks()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_user_tasks.md),
+  [`arc_create_task()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_create_task.md),
+  and
+  [`arc_task_update()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_update.md)
+  accept the `"RunDataPipeline"` task type, which runs a data pipeline
+  on a schedule, and validate `type` with the new `TaskType` enum
+
+- Adds data pipeline functions:
+  [`arc_pipeline_list()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_list.md)
+  lists runs,
+  [`arc_pipeline_submit()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_submit.md)
+  starts a run of a data pipeline item and
+  [`arc_pipeline_run()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_run.md)
+  gets one run, both as a `PipelineRun` object,
+  [`arc_pipeline_cancel()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_cancel.md)
+  cancels a run, and
+  [`arc_pipeline_results()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_results.md)
+  gets the outcome of a run.
+  [`arc_pipeline_run()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_run.md),
+  [`arc_pipeline_cancel()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_cancel.md),
+  and
+  [`arc_pipeline_results()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_pipeline_results.md)
+  take a `PipelineRun` or a run ID
+
+- Adds
+  [`arc_item_resources()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_item_resources.md),
+  which lists the files in an item’s resources folder and needs no token
+  for public items, and
+  [`arc_add_item_resource()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_add_item_resource.md),
+  which uploads a file or text to it
+
+- [`update_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/update_item.md)
+  gains arguments for thumbnails, metadata, extent, spatial reference,
+  credits, license, culture, classification, properties, item data,
+  URLs, categories, application images, copy permission, clearing empty
+  fields, and asynchronous uploads. Adds the `MetadataFormat` enum
+
+- [`export_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/export_item.md)
+  validates `export_format` with the new `ExportFormat` enum
+  <https://github.com/R-ArcGIS/arcgisutils/issues/105>
+
+- [`item_type()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_types.md)
+  and
+  [`portal_item_types()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_types.md)
+  now accept `"Parquet Feature Layer"`
+
+- Adds scheduled task functions:
+  [`arc_user_tasks()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_user_tasks.md)
+  lists the signed in user’s tasks,
+  [`arc_task()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task.md)
+  gets one task,
+  [`arc_create_task()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_create_task.md)
+  creates a task,
+  [`arc_task_update()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_update.md)
+  replaces a task’s settings,
+  [`arc_task_disable()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_disable.md)
+  and
+  [`arc_task_enable()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_enable.md)
+  pause and resume a task,
+  [`arc_task_delete()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_delete.md)
+  deletes a task, and
+  [`arc_task_history()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_task_history.md)
+  lists a task’s past runs
+
+- Adds folder functions:
+  [`arc_create_folder()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_create_folder.md)
+  creates a folder,
+  [`arc_rename_folder()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_rename_folder.md)
+  renames one,
+  [`arc_delete_folder()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_delete_folder.md)
+  deletes one and its items, and
+  [`arc_folder()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_folder.md)
+  lists the items in a folder
+  <https://github.com/R-ArcGIS/arcgis/issues/61>
+
+- Adds
+  [`search_groups()`](https://github.com/R-ArcGIS/arcgisutils/reference/search_groups.md),
+  [`search_users()`](https://github.com/R-ArcGIS/arcgisutils/reference/search_groups.md),
+  and
+  [`search_group_content()`](https://github.com/R-ArcGIS/arcgisutils/reference/search_groups.md),
+  which search a portal for groups, users, and the items shared with one
+  group <https://github.com/R-ArcGIS/arcgis/issues/61>
+
+- Adds
+  [`add_relationship()`](https://github.com/R-ArcGIS/arcgisutils/reference/add_relationship.md)
+  and
+  [`delete_relationship()`](https://github.com/R-ArcGIS/arcgisutils/reference/add_relationship.md),
+  which create and remove relationships between items,
+  [`set_content_status()`](https://github.com/R-ArcGIS/arcgisutils/reference/set_content_status.md),
+  which marks an item as authoritative or deprecated, and
+  [`set_item_categories()`](https://github.com/R-ArcGIS/arcgisutils/reference/set_item_categories.md),
+  which assigns content categories to items. Adds the `ContentStatus`
+  enum <https://github.com/R-ArcGIS/arcgis/issues/61>
+
+- Adds item lifecycle functions:
+  [`update_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/update_item.md)
+  changes metadata or replaces the file,
+  [`delete_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/delete_item.md)
+  deletes one item,
+  [`move_items()`](https://github.com/R-ArcGIS/arcgisutils/reference/move_items.md)
+  moves items between folders,
+  [`copy_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/copy_item.md)
+  copies an item,
+  [`reassign_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/reassign_item.md)
+  transfers ownership,
+  [`protect_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/protect_item.md)
+  and
+  [`unprotect_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/protect_item.md)
+  guard against deletion, and
+  [`update_thumbnail()`](https://github.com/R-ArcGIS/arcgisutils/reference/update_thumbnail.md)
+  replaces the thumbnail <https://github.com/R-ArcGIS/arcgis/issues/61>
+
+- Adds
+  [`analyze_file()`](https://github.com/R-ArcGIS/arcgisutils/reference/analyze_file.md),
+  which derives the publish parameters for a CSV, Excel, shapefile,
+  GeoPackage, GeoJSON, or service definition file, and
+  [`export_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/export_item.md),
+  which exports a hosted layer to a file item
+  <https://github.com/R-ArcGIS/arcgis/issues/61>
+
+- Adds
+  [`upload_large_file()`](https://github.com/R-ArcGIS/arcgisutils/reference/upload_large_file.md),
+  which uploads a file in parts for files too large for
+  [`upload_file()`](https://github.com/R-ArcGIS/arcgisutils/reference/upload_file.md),
+  and deletes the partial item if the upload fails
+  <https://github.com/R-ArcGIS/arcgis/issues/61>
+
+- Shiny authentication now identifies the signed-in user by their user
+  ID instead of the organization ID.
+
+- Shiny login and refresh accept ArcGIS token responses that omit
+  `token_type`. This integration now requires shinyOAuth 0.6.0 or later.
+
+- `arc_gp_job` gains `submit_path` and `results_path`, so services that
+  are not `GPServer` endpoints can use it. A tile export submits to
+  `exportTiles` and reads its download URL off the job resource, and no
+  longer needs a parallel job class of its own.
+
+- `arc_gp_job$await()` gains a `timeout` argument, defaulting to `Inf`.
+
+- `arc_gp_job$token` returns the token the job was created with, for
+  follow up requests such as downloading a result.
+
+- [`rbind_results()`](https://github.com/R-ArcGIS/arcgisutils/reference/rbind_results.md)
+  now binds the geometry column separately from the attribute columns
+  when the inputs are `sf`. This fixes two bugs that only appeared with
+  the `collapse` backend: the result kept the first element’s bounding
+  box rather than the bounding box of the combined geometry, and binding
+  failed outright when the pieces’ geometry classes differed, for
+  example `LINESTRING` with `MULTILINESTRING`.
+
+- Adds
+  [`as_bbox()`](https://github.com/R-ArcGIS/arcgisutils/reference/as_bbox.md)
+  which coerces an extent to a
+  \[[`wk::rct()`](https://paleolimbot.github.io/wk/reference/rct.html)\].
+  It accepts a `wk_rct`, an `sf` `bbox`, a length four numeric, or any
+  geometry
+  [`wk::wk_bbox()`](https://paleolimbot.github.io/wk/reference/wk_bbox.html)
+  understands, and reprojects when a different `crs` is requested.
+
+- [`fetch_layer_metadata()`](https://github.com/R-ArcGIS/arcgisutils/reference/fetch_layer_metadata.md)
+  gains `path` and `query` arguments, passed through to
+  [`arc_base_req()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_base_req.md),
+  so sub-resources can be fetched without assembling a URL by hand.
+
+- Adds
+  [`upload_file()`](https://github.com/R-ArcGIS/arcgisutils/reference/upload_file.md)
+  which uploads a local file to a portal as a new content item.
+
+- Adds
+  [`delete_items()`](https://github.com/R-ArcGIS/arcgisutils/reference/delete_items.md)
+  which deletes portal items.
+
+- [`portal_item_types()`](https://github.com/R-ArcGIS/arcgisutils/reference/portal_types.md)
+  no longer returns `"Layer"` and `"Pro Map"` twice.
+
+- [`arc_base_req()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_base_req.md)
+  retries transient failures. Both HTTP status codes and Esri error
+  codes in a `200` body of `429`, `500`, `502`, `503`, and `504` are
+  retried, as are connection failures. Controlled by `max_tries` and the
+  `arcgis.retries` option
+  <https://github.com/R-ArcGIS/arcgisutils/issues/43>
+
+- Replaces deprecated functions.
+
+- Fixes a bug where `sf` objects were assumed to have geometry in the
+  last column position.
 
 - Adds `arcgis.req_headers` option. If provided, the headers will be
   injected into all requested from
   [`arc_base_req()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_base_req.md)
   <https://github.com/R-ArcGIS/arcgisutils/issues/94>
+
+- [`from_spatial_reference()`](https://github.com/R-ArcGIS/arcgisutils/reference/gp_params.md)
+  gracefully handles `NA` and `NULL`
+  <https://github.com/R-ArcGIS/arcgisutils/issues/95>
+
+- Fixes a bug where feature collections generated an invalid Object ID
+  field for 0-row inputs
+
+- Fixes a duplicated `joined` query parameter in
+  [`arc_group_users()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_group_users.md)
+
+- Exports
+  [`report_errors()`](https://github.com/R-ArcGIS/arcgisutils/reference/detect_errors.md),
+  the warning-level counterpart to
+  [`detect_errors()`](https://github.com/R-ArcGIS/arcgisutils/reference/detect_errors.md)
+  <https://github.com/R-ArcGIS/arcgisutils/issues/39>
+
+- [`obj_check_token()`](https://github.com/R-ArcGIS/arcgisutils/reference/token.md)
+  names the `auth_*` functions and
+  [`set_arc_token()`](https://github.com/R-ArcGIS/arcgisutils/reference/token.md)
+  when given an invalid token
+  <https://github.com/R-ArcGIS/arcgisutils/issues/37>
+
+- [`arc_user_content()`](https://github.com/R-ArcGIS/arcgisutils/reference/content.md)
+  and
+  [`arc_group_content()`](https://github.com/R-ArcGIS/arcgisutils/reference/content.md)
+  gain `page_size`, `max_pages`, and `.progress`
+  <https://github.com/R-ArcGIS/arcgisutils/issues/77>
+
+- [`arc_paginate_req()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_paginate_req.md)
+  now enforces the documented `page_size` bounds. They were passed
+  positionally into `...` and silently ignored
+
+- [`is_url()`](https://github.com/R-ArcGIS/arcgisutils/reference/url.md)
+  reports errors against its caller rather than an unused positional
+  argument
+
+- [`arc_user()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_user.md)
+  parses `lastLogin` and `emailStatusDate`, and returns `groups` as a
+  tbl with parsed dates, matching
+  [`arc_user_self()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_user_self.md)
+  <https://github.com/R-ArcGIS/arcgisutils/issues/75>
+
+- Unsupported columns now report `cannot be converted into EsriJSON`
+  naming the column and its type.
+  [`as_fields()`](https://github.com/R-ArcGIS/arcgisutils/reference/field_mapping.md)
+  aborted first with `row names contain missing values`, making that
+  message unreachable
+  <https://github.com/R-ArcGIS/arcgisutils/issues/49>
+
+- [`rbind_results()`](https://github.com/R-ArcGIS/arcgisutils/reference/rbind_results.md)
+  combines zero column `data.frame`s, which arise when a query asks for
+  no fields <https://github.com/R-ArcGIS/arcgislayers/issues/248>
+
+- [`as_layer_definition()`](https://github.com/R-ArcGIS/arcgisutils/reference/layer_json.md)
+  derives a simple renderer from the geometry type when `drawing_info`
+  is not supplied. Layers published without one had data and a correct
+  extent but drew nothing
+  <https://github.com/R-ArcGIS/arcgislayers/issues/278>
+
+- Adds
+  [`share_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/share_item.md)
+  and
+  [`unshare_item()`](https://github.com/R-ArcGIS/arcgisutils/reference/share_item.md)
+  to set an item’s access level and share it with groups. A published
+  item previously could not be shared from R
+
+- Adds
+  [`arc_related_items()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_related_items.md)
+  to fetch items related to a portal item
+  <https://github.com/R-ArcGIS/arcgislayers/issues/204>
+
+- Adds `s7x` backed enumerations for portal value sets: `ItemAccess`,
+  `GroupAccess`, `RelationshipType`, `RelationshipDirection`,
+  `SortOrder`, `GroupRole`, and `ItemSortField`
+
+- [`as_fields()`](https://github.com/R-ArcGIS/arcgisutils/reference/field_mapping.md)
+  maps `logical` columns to `esriFieldTypeSmallInteger`. An all-`NA`
+  column is `logical` in R and previously aborted with
+  `row names contain missing values`
+  <https://github.com/R-ArcGIS/arcgisutils/issues/83>
+
+- `arc_gp_job$await()` reports failed and cancelled jobs instead of
+  erroring with `unused argument`
+  <https://github.com/R-ArcGIS/arcgisutils/issues/88>
+
+- `arc_gp_job$cancel()` no longer assigns to the read-only `status`
+  active binding
+
+- [`as_featureset()`](https://github.com/R-ArcGIS/arcgisutils/reference/featureset.md)
+  returns an integer `wkid` instead of a double that serialized as
+  `4326.0`. Requires serde_esri 1.0
+  <https://github.com/R-ArcGIS/arcgisutils/issues/87>
 
 ## arcgisutils 0.6.0
 
@@ -193,7 +474,9 @@ CRAN release: 2024-02-22
 - [`parse_esri_json()`](https://github.com/R-ArcGIS/arcgisutils/reference/parse_esri_json.md)
   will return an empty `data.frame` in the presence of empty results an
   error. If an error is present, the error is reported
+
 - Breaking change to how authorization tokens are handled
+
   - Tokens are now stored in internal environment `token_env`
   - `set_auth_token()` removed in favor of
     [`set_arc_token()`](https://github.com/R-ArcGIS/arcgisutils/reference/token.md)
@@ -205,19 +488,26 @@ CRAN release: 2024-02-22
     removes tokens from `token_env`
   - intended to be used with
     [`arc_base_req()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_base_req.md)
+
 - [`arc_base_req()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_base_req.md)
   is introduce creating a standardized way to making base httr2 request
   objects.
+
   - <https://github.com/R-ArcGIS/arcgisutils/pull/19>
+
 - httr2 must be \>= 1.0.0 now
+
 - New function
   [`arc_agent()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_agent.md)
   is added to set a package specific user agent
+
 - [`fetch_layer_metadata()`](https://github.com/R-ArcGIS/arcgisutils/reference/fetch_layer_metadata.md)
   now puts `f=json` in the url instead of the request body
+
   - accepts `NULL` tokens
   - uses `req_auth_bearer_token()` to include token in header
   - <https://github.com/R-ArcGIS/arcgisutils/pull/8>
+
 - Define
   [`arc_token()`](https://github.com/R-ArcGIS/arcgisutils/reference/token.md)
   to get “ARCGIS_TOKEN” environment variable. This ensures that empty

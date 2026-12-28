@@ -6,7 +6,14 @@ in ArcGIS Online and Enterprise.
 ## Usage
 
 ``` r
-new_gp_job(base_url, params = list(), token = arc_token())
+new_gp_job(
+  base_url,
+  params = list(),
+  result_fn = NULL,
+  submit_path = "submitJob",
+  results_path = NULL,
+  token = arc_token()
+)
 ```
 
 ## Arguments
@@ -18,6 +25,19 @@ new_gp_job(base_url, params = list(), token = arc_token())
 - params:
 
   a named list where each element is a scalar character
+
+- result_fn:
+
+  Default `NULL`. An optional function to apply to the results JSON.
+
+- submit_path:
+
+  default `"submitJob"`. The path the job is submitted to.
+
+- results_path:
+
+  default `NULL`, meaning `jobs/{job-id}/results`. A function taking the
+  job ID and returning the path to read results from.
 
 - token:
 
@@ -73,6 +93,11 @@ Other geoprocessing:
   [`arc_form_params()`](https://github.com/R-ArcGIS/arcgisutils/reference/arc_form_params.md))
   the list can be accessed via `self$params@params`.
 
+- `token`:
+
+  the token the job was created with, for follow up requests such as
+  downloading a result.
+
 - `status`:
 
   returns the status of the geoprocessing job as an S7 object of class
@@ -89,7 +114,7 @@ Other geoprocessing:
 
 ### Public methods
 
-- [`arc_gp_job$new()`](#method-arc_gp_job-new)
+- [`arc_gp_job$new()`](#method-arc_gp_job-initialize)
 
 - [`arc_gp_job$start()`](#method-arc_gp_job-start)
 
@@ -103,7 +128,7 @@ Other geoprocessing:
 
 ------------------------------------------------------------------------
 
-### Method [`new()`](https://rdrr.io/r/methods/new.html)
+### `arc_gp_job$new()`
 
 #### Usage
 
@@ -111,6 +136,8 @@ Other geoprocessing:
       base_url,
       params = list(),
       result_fn = NULL,
+      submit_path = "submitJob",
+      results_path = NULL,
       token = arc_token(),
       error_call = rlang::caller_call()
     )
@@ -131,6 +158,16 @@ Other geoprocessing:
   default parses results using
   [`RcppSimdJson::fparse()`](https://rdrr.io/pkg/RcppSimdJson/man/fparse.html).
 
+- `submit_path`:
+
+  default `"submitJob"`. The path the job is submitted to. Services that
+  are not `GPServer` endpoints use their own, such as `"exportTiles"`.
+
+- `results_path`:
+
+  default `NULL`, meaning `jobs/{job-id}/results`. A function taking the
+  job ID and returning the path to read results from.
+
 - `token`:
 
   default
@@ -145,10 +182,10 @@ Other geoprocessing:
 
 ------------------------------------------------------------------------
 
-### Method [`start()`](https://rdrr.io/r/stats/start.html)
+### `arc_gp_job$start()`
 
-Starts the job by calling the `/submitJob` endpoint. This also sets the
-public field `id`.
+Starts the job by calling the submit endpoint, `/submitJob` unless
+`submit_path` says otherwise. This also sets the public field `id`.
 
 #### Usage
 
@@ -156,7 +193,7 @@ public field `id`.
 
 ------------------------------------------------------------------------
 
-### Method `cancel()`
+### `arc_gp_job$cancel()`
 
 Cancels a job by calling the `/cancel` endpoint.
 
@@ -166,13 +203,13 @@ Cancels a job by calling the `/cancel` endpoint.
 
 ------------------------------------------------------------------------
 
-### Method `await()`
+### `arc_gp_job$await()`
 
 Waits for job completion and returns results.
 
 #### Usage
 
-    arc_gp_job$await(interval = 0.1, verbose = FALSE)
+    arc_gp_job$await(interval = 0.1, verbose = FALSE, timeout = Inf)
 
 #### Arguments
 
@@ -184,9 +221,13 @@ Waits for job completion and returns results.
 
   whether to print status messages (default FALSE)
 
+- `timeout`:
+
+  seconds to wait before giving up (default `Inf`)
+
 ------------------------------------------------------------------------
 
-### Method `messages()`
+### `arc_gp_job$messages()`
 
 Fetches Geoprocessing Messages
 
@@ -196,7 +237,7 @@ Fetches Geoprocessing Messages
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `arc_gp_job$clone()`
 
 The objects of this class are cloneable with this method.
 
@@ -231,7 +272,7 @@ job
 params <- job$params
 params
 #> <arcgisutils::arc_form_params>
-#>  @ params:List of 1
+#>  @ params: List of 1
 #>  .. $ f: chr "json"
 
 # view underlying list

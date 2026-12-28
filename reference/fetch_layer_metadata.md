@@ -5,7 +5,13 @@ Utility functions for feature service metadata.
 ## Usage
 
 ``` r
-fetch_layer_metadata(url, token = NULL, call = rlang::caller_env())
+fetch_layer_metadata(
+  url,
+  token = NULL,
+  path = NULL,
+  query = NULL,
+  call = rlang::caller_env()
+)
 ```
 
 ## Arguments
@@ -17,6 +23,17 @@ fetch_layer_metadata(url, token = NULL, call = rlang::caller_env())
 - token:
 
   an `httr2_token` from one of the provided `auth_` functions
+
+- path:
+
+  a character vector of paths to be appended to url using
+  [`httr2::req_url_path_append()`](https://httr2.r-lib.org/reference/req_url.html)
+
+- query:
+
+  a named vector or named list of query parameters to be appended to the
+  url using
+  [`httr2::req_url_query()`](https://httr2.r-lib.org/reference/req_url.html)
 
 - call:
 

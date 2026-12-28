@@ -47,7 +47,7 @@ auth_shiny(
 
 ## Details
 
-Authentication with `auth_shiny()` requires the package `shinyOAuth`.
+Authentication with `auth_shiny()` requires `shinyOAuth` 0.6.0 or later.
 When creating an OAuth app in ArcGIS Online / Enterprise, ensure that
 the app has a valid redirect URI. This **must be** the same redirect URI
 that is used by `shinyOAuth` and **must be** the same port as the shiny
@@ -65,7 +65,8 @@ result in authentication failures.
 The user info returned from `auth$token@userinfo` has the same structure
 as
 [`arc_portal_self()`](https://github.com/R-ArcGIS/arcgisutils/reference/self.md).
-See that function's documentation for available fields.
+See that function's documentation for available fields. The
+authenticated user is identified by `user$id` in that response.
 
 The below example is derived from the shinyOAuth documentation.
 
