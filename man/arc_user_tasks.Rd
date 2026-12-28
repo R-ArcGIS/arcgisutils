@@ -16,9 +16,8 @@ arc_user_tasks(
 )
 }
 \arguments{
-\item{type}{optional. A character vector of one or more of \code{"ExecuteNotebook"},
-\code{"UpdateInsightsWorkbook"}, \code{"ExecuteSceneCook"}, \code{"ExecuteWorkflowManager"},
-\code{"ExecuteReport"}, or \code{"GPService"}. The portal returns only tasks of these types.}
+\item{type}{optional. A character vector of one or more \code{\link{TaskType}} values. The portal
+returns only tasks of these types.}
 
 \item{state}{optional. A scalar character, one of \code{"active"}, \code{"completed"},
 \code{"disabled"}, \code{"failed"}, or \code{"paused"}. The portal returns only tasks in this state.}
@@ -47,7 +46,7 @@ the \code{created}, \code{updated}, \code{startDate}, \code{lastStart}, and \cod
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 
 A scheduled task runs a notebook, Insights workbook, scene cook, Workflow Manager job,
-administrative report, or geoprocessing service on a schedule. This endpoint requires
+administrative report, geoprocessing service, or data pipeline on a schedule. This endpoint requires
 ArcGIS Enterprise 10.8.1 or later or ArcGIS Online.
 }
 \examples{

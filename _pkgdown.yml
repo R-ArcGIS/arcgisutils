@@ -22,13 +22,31 @@ reference:
   - title: Portal
     contents:
       - search_items
+      - search_groups
       - arc_item
       - arc_user
       - arc_group
       - arc_group_users
       - arc_item_data
       - upload_file
+      - upload_large_file
+      - analyze_file
+      - update_item
+      - update_thumbnail
+      - delete_item
       - delete_items
+      - move_items
+      - copy_item
+      - reassign_item
+      - protect_item
+      - share_item
+      - export_item
+      - set_content_status
+      - set_item_categories
+      - add_relationship
+      - arc_related_items
+      - arc_item_resources
+      - arc_add_item_resource
       - arc_portal_urls
       - arc_portal_users
       - arc_user_self
@@ -36,9 +54,34 @@ reference:
       - arc_portal_resources
       - arc_portal_servers
       - portal_types
+      - portal_enums
       - content
+  - title: Folders
+    contents:
+      - arc_folder
+      - arc_create_folder
+      - arc_rename_folder
+      - arc_delete_folder
+  - title: Scheduled Tasks
+    contents:
+      - arc_user_tasks
+      - arc_task
+      - arc_create_task
+      - arc_task_update
+      - arc_task_enable
+      - arc_task_disable
+      - arc_task_delete
+      - arc_task_history
+  - title: Data Pipelines
+    contents:
+      - arc_pipeline_list
+      - arc_pipeline_submit
+      - arc_pipeline_run
+      - arc_pipeline_cancel
+      - arc_pipeline_results
   - title: Geometry
     contents:
+      - as_bbox
       - determine_dims
       - determine_esri_geo_type
       - validate_crs
@@ -61,6 +104,7 @@ reference:
     contents:
       - compact
       - rbind_results
+      - opts
       - arc_url_parse
       - url
   - title: Requests

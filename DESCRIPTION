@@ -1,6 +1,6 @@
 Package: arcgisutils
 Title: R-ArcGIS Bridge Utility Functions
-Version: 0.6.1
+Version: 0.7.0
 Authors@R: c(
     person("Josiah", "Parry", , "josiah.parry@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-9910-865X")),
@@ -43,7 +43,6 @@ Imports:
     curl,
     tools
 Remotes:
-    RConsortium/S7,
     josiahparry/s7x
 Suggests:
     arcgisbinding,

@@ -27,9 +27,8 @@ arc_task_update(
 workbook, or other item that the task runs. Pass \code{NULL} for \code{"ExecuteReport"} tasks, which
 run on no item.}
 
-\item{type}{a scalar character, one of \code{"ExecuteNotebook"}, \code{"UpdateInsightsWorkbook"},
-\code{"ExecuteSceneCook"}, \code{"ExecuteWorkflowManager"}, \code{"ExecuteReport"}, or \code{"GPService"}.
-The value sets the type of task that \code{arc_create_task()} creates.}
+\item{type}{a scalar character, one of the \code{\link{TaskType}} values. The value sets the type of
+task that \code{arc_create_task()} creates.}
 
 \item{schedule}{a scalar character cron expression with 5 fields: minute, hour, day of month,
 month, and day of week, such as \code{"0 6 ? * 2"}. The portal reads hours and days in UTC.
@@ -69,7 +68,13 @@ The API reference lists \code{item}, \code{type}, and \code{schedule} as require
 set_arc_token(auth_user())
 
 task <- arc_create_task("029b61ca770e428d9468a2a55f40b9fb", "ExecuteNotebook", "0 6 ? * 2")
-arc_task_update(task$taskId, "029b61ca770e428d9468a2a55f40b9fb", "ExecuteNotebook", "0 18 ? * 2", title = "Weekly evening refresh")
+arc_task_update(
+  task$taskId,
+  "029b61ca770e428d9468a2a55f40b9fb",
+  "ExecuteNotebook",
+  "0 18 ? * 2",
+  title = "Weekly evening refresh"
+)
 }
 }
 \references{

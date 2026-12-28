@@ -1,4 +1,4 @@
-# arcgisutils 0.6.1 (development)
+# arcgisutils 0.7.0
 
 - `arc_user_tasks()`, `arc_create_task()`, and `arc_task_update()` accept the `"RunDataPipeline"` task type, which runs a data pipeline on a schedule, and validate `type` with the new `TaskType` enum
 - Adds data pipeline functions: `arc_pipeline_list()` lists runs, `arc_pipeline_submit()` starts a run of a data pipeline item and `arc_pipeline_run()` gets one run, both as a `PipelineRun` object, `arc_pipeline_cancel()` cancels a run, and `arc_pipeline_results()` gets the outcome of a run. `arc_pipeline_run()`, `arc_pipeline_cancel()`, and `arc_pipeline_results()` take a `PipelineRun` or a run ID

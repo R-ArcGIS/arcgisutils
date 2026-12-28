@@ -12,6 +12,30 @@ update_item(
   description = NULL,
   snippet = NULL,
   type_keywords = NULL,
+  thumbnail = NULL,
+  metadata = NULL,
+  metadata_editable = NULL,
+  metadata_format = NULL,
+  extent = NULL,
+  spatial_reference = NULL,
+  access_information = NULL,
+  license_info = NULL,
+  culture = NULL,
+  classification = NULL,
+  properties = NULL,
+  text = NULL,
+  url = NULL,
+  data_url = NULL,
+  categories = NULL,
+  app_categories = NULL,
+  industries = NULL,
+  languages = NULL,
+  large_thumbnail = NULL,
+  banner = NULL,
+  screenshots = NULL,
+  is_viewer_copiable = NULL,
+  clear_empty_fields = NULL,
+  async = NULL,
   ...,
   user = NULL,
   token = arc_token(),
@@ -34,6 +58,73 @@ replaces the item's file.}
 
 \item{type_keywords}{optional. A character vector of type keywords that
 replaces the item's type keywords.}
+
+\item{thumbnail}{optional. A scalar character path to a local PNG, GIF, or
+JPEG file, or the URL of one. The portal limits a thumbnail file to 10 MB
+and a thumbnail URL to 1 MB.}
+
+\item{metadata}{optional. A scalar character path to a local metadata file,
+such as \code{metadata.xml}.}
+
+\item{metadata_editable}{optional. A scalar logical. When \code{TRUE}, members of
+the organization can edit the item's metadata on its item page.}
+
+\item{metadata_format}{optional. One of \code{\link{MetadataFormat}}: \code{"fgdc"},
+\code{"inspire"}, \code{"iso19139"}, \code{"iso19139-3.2"}, \code{"iso19115"}, or \code{"dcplus"}.}
+
+\item{extent}{optional. The item's extent. Anything \code{\link[=as_bbox]{as_bbox()}} accepts.
+\code{update_item()} reprojects it to WGS84.}
+
+\item{spatial_reference}{optional. The item's coordinate system. Anything
+\code{\link[=validate_crs]{validate_crs()}} accepts that has a well-known ID.}
+
+\item{access_information}{optional. A scalar character crediting the
+item's source.}
+
+\item{license_info}{optional. A scalar character describing the item's
+license or restrictions.}
+
+\item{culture}{optional. A scalar character locale code, such as \code{"en-us"}
+or \code{"en"}.}
+
+\item{classification}{optional. A named list. The item's classification
+marking. It must include \code{banner} and match the organization's
+classification schema. ArcGIS Enterprise 11.4 and later support it.}
+
+\item{properties}{optional. A named list of item properties, such as a
+notebook's runtime.}
+
+\item{text}{optional. A named list. The portal stores it as the item's JSON
+data.}
+
+\item{url}{optional. A scalar character. The item's URL.}
+
+\item{data_url}{optional. A scalar character URL of an unsecured file. The
+portal downloads the file in the background and stores it as the item's
+file.}
+
+\item{categories}{optional. A character vector of full category paths, such
+as \code{"/Categories/Water"}, that the portal adds to the item.}
+
+\item{app_categories, industries, languages}{optional. Character vectors of
+the categories, industries, and languages of an application item.}
+
+\item{large_thumbnail, banner}{optional. A scalar character path to a local
+image file, or the URL of one, for an application item.}
+
+\item{screenshots}{optional. A character vector of paths to local image
+files, or URLs of them, for an application item.}
+
+\item{is_viewer_copiable}{optional. A scalar logical. When \code{TRUE}, anyone
+outside the organization can copy the item when it is shared with the
+organization or the public.}
+
+\item{clear_empty_fields}{optional. A scalar logical. When \code{TRUE}, the
+portal clears each field you supply as an empty string.}
+
+\item{async}{optional. A scalar logical. When \code{TRUE}, the portal replaces
+the item's file in the background. Check its progress with
+\code{\link[=item_status]{item_status()}}.}
 
 \item{...}{these dots are for future extensions and must be empty.}
 

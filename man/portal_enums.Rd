@@ -8,8 +8,11 @@
 \alias{SortOrder}
 \alias{GroupRole}
 \alias{ContentStatus}
+\alias{ExportFormat}
+\alias{MetadataFormat}
 \alias{ItemSortField}
 \alias{RelationshipType}
+\alias{TaskType}
 \title{Portal enumerations}
 \usage{
 ItemAccess(value)
@@ -24,9 +27,15 @@ GroupRole(value)
 
 ContentStatus(value)
 
+ExportFormat(value)
+
+MetadataFormat(value)
+
 ItemSortField(value)
 
 RelationshipType(value)
+
+TaskType(value)
 }
 \arguments{
 \item{value}{a scalar character. One of the class's variants.}
