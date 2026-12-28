@@ -34,7 +34,7 @@ Imports:
     RcppSimdJson,
     rlang,
     S7 (>= 0.2.2.9000),
-    s7x (>= 1.0.1),
+    s7x (>= 1.0.0),
     sf,
     wk,
     utils,
