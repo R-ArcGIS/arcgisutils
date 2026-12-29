@@ -87,3 +87,23 @@ test_that("rbind works with list columns and collapse", {
   res <- rbind_results(to_bind)
   expect_equal(rbind(x, x), res, ignore_attr = TRUE)
 })
+
+test_that("rbind_results() fills missing columns with every backend", {
+  x <- list(data.frame(a = 1, b = "x"), NULL, data.frame(c = TRUE, a = 2))
+  expected <- data.frame(a = c(1, 2), b = c("x", NA), c = c(NA, TRUE))
+
+  installed <- "none"
+  local_mocked_bindings(
+    is_installed = function(pkg, ...) pkg == installed,
+    .package = "rlang"
+  )
+
+  for (backend in c("collapse", "data.table", "vctrs")) {
+    skip_if(system.file(package = backend) == "")
+    installed <- backend
+    res <- rbind_results(x)
+    expect_true(rlang::inherits_only(res, "data.frame"))
+    expect_equal(res, expected, ignore_attr = TRUE, info = backend)
+    expect_identical(attr(res, "null_elements"), 2L)
+  }
+})

@@ -103,7 +103,7 @@ rbind_results <- function(
     # ensure that a data.frame is always returned via return = 2L
     x <- collapse::rowbind(x, return = 2L, fill = TRUE)
   } else if (rlang::is_installed("data.table")) {
-    x <- data.table::rbindlist(x)
+    x <- data.table::rbindlist(x, use.names = TRUE, fill = TRUE)
     data.table::setDF(x)
   } else if (rlang::is_installed("vctrs")) {
     # vctrs::vec_rbind() doesn't handle NULL
