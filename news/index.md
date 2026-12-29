@@ -146,6 +146,11 @@
   follow up requests such as downloading a result.
 
 - [`rbind_results()`](https://github.com/R-ArcGIS/arcgisutils/reference/rbind_results.md)
+  fills missing columns with `NA` when it uses `data.table`. Binding
+  results with different columns failed when `data.table` was installed
+  and `collapse` was not.
+
+- [`rbind_results()`](https://github.com/R-ArcGIS/arcgisutils/reference/rbind_results.md)
   now binds the geometry column separately from the attribute columns
   when the inputs are `sf`. This fixes two bugs that only appeared with
   the `collapse` backend: the result kept the first element’s bounding
