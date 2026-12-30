@@ -22,7 +22,7 @@ esri_body_error_code <- function(resp) {
     return(NULL)
   }
 
-  if (!grepl('^\\s*\\{\\s*"error"', rawToChar(head))) {
+  if (!grepl('^\\s*\\{\\s*"error"', rawToChar(head), useBytes = TRUE)) {
     return(NULL)
   }
 

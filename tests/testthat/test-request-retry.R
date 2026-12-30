@@ -99,3 +99,13 @@ test_that("a binary body is not treated as an error body", {
   expect_null(esri_body_error_code(resp))
   expect_false(esri_is_transient(resp))
 })
+
+test_that("bodies that are not valid text are checked without warnings", {
+  pdf <- mock_resp(200L, "")
+  pdf$body <- c(charToRaw("%PDF-1.7\n%"), as.raw(c(0xe2, 0xe3, 0xcf, 0xd3)))
+  expect_no_warning(expect_false(esri_is_transient(pdf)))
+
+  # the 32 byte check ends partway through the multi-byte character
+  split <- '{"error":{"message":"abcdefghi\u65e5","code":429}}'
+  expect_no_warning(expect_true(esri_is_transient(mock_resp(200L, split))))
+})
